@@ -1,0 +1,20 @@
+-- สคริปต์: tan87
+-- วิธีใช้: นำสคริปต์นี้ไปใส่ไว้ใน Part ที่ต้องการให้กดเก็บได้
+
+local part = script.Parent
+
+-- สร้างระบบ ProximityPrompt ขึ้นมาแบบอัตโนมัติ
+local prompt = Instance.new("ProximityPrompt")
+prompt.ObjectText = "Item"           -- ชื่อวัตถุ
+prompt.ActionText = "เก็บของ"         -- ข้อความบนปุ่ม
+prompt.HoldDuration = 1              -- ตั้งเวลากดค้างไว้ที่ 1 วินาที
+prompt.MaxActivationDistance = 10    -- ระยะห่างสูงสุดที่กดได้
+prompt.Parent = part
+
+-- ฟังก์ชันเมื่อกดค้างจนครบ 1 วินาที
+prompt.Triggered:Connect(function(player)
+	print(player.Name .. " เก็บของสำเร็จ!")
+	
+	-- ลบวัตถุออกจากเกมเมื่อเก็บเสร็จ (หรือเปลี่ยนเป็นโค้ดเพิ่มของเข้า Backpack ได้)
+	part:Destroy()
+end)
